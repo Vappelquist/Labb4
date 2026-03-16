@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using Labb4.Scaffold;
-
-using System.Text;
+﻿using Labb4.Scaffold;
+using Microsoft.EntityFrameworkCore;
 
 namespace Labb4
 {
-    internal class Staff
+    internal class StaffClass
     {
         internal static void PrintStaff()
         {
@@ -57,6 +54,36 @@ namespace Labb4
                 {
                     continuesearch = false;
                 }
+            }
+        }
+        internal static void StaffGroup()
+        {
+            int amount = 0;
+            using var context = new SchoolContext();
+            var groups = context.StaffGroups.Select(g => g.Groupname).ToList();
+            Console.WriteLine("Vilka vill du se?");
+            Console.WriteLine("Lärare\n" +
+                "Administration");
+            string choice = Console.ReadLine().ToLower();
+            var staffGroup = context.Staff
+                .Include(s => s.TitleNavigation)
+                .ThenInclude(t => t.Group)
+                .Where
+                (s => s.TitleNavigation.Group.Groupname.ToLower() == choice);
+            if (staffGroup.Any())
+            {
+                foreach (var staff in staffGroup)
+                {
+                    Console.WriteLine($"ID: {staff.Id}, Namn: {staff.Firstname} {staff.Lastname}, Titel: {staff.TitleNavigation.Title1} Befattning: {staff.TitleNavigation.Group.Groupname} ");
+                    amount++;
+                }
+                    Console.WriteLine($"I den här avdelningen finns det {amount}st anställda.");
+                Console.ReadKey();
+            }
+            else
+            {
+                Error.ShowErrorInput();
+                Console.ReadKey();
             }
         }
     }
