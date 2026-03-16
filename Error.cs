@@ -20,5 +20,22 @@ namespace Labb4
             Console.ResetColor();
             Console.ReadKey();
         }
+        
+        internal static void ShowErrorGradeNotFound()
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine($"Något gick fel, kunde inte sätta betyg.");
+            Console.ResetColor();
+            Console.ReadKey();
+        }
+        
+        internal static void ShowErrorIDK()
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine($"Något gick fel.");
+            Console.ResetColor();
+            Console.ReadKey();
+        }
+        
     }
 }

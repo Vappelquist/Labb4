@@ -17,8 +17,6 @@ public partial class SchoolContext : DbContext
 
     public virtual DbSet<BaseSalary> BaseSalaries { get; set; }
 
-    public virtual DbSet<BonusSalary> BonusSalaries { get; set; }
-
     public virtual DbSet<Class> Classes { get; set; }
 
     public virtual DbSet<Course> Courses { get; set; }
@@ -30,6 +28,8 @@ public partial class SchoolContext : DbContext
     public virtual DbSet<HeadTeacher> HeadTeachers { get; set; }
 
     public virtual DbSet<Staff> Staff { get; set; }
+
+    public virtual DbSet<StaffGroup> StaffGroups { get; set; }
 
     public virtual DbSet<Student> Students { get; set; }
 
@@ -53,18 +53,9 @@ public partial class SchoolContext : DbContext
                 .HasConstraintName("FK_BaseSalary_Title");
         });
 
-        modelBuilder.Entity<BonusSalary>(entity =>
-        {
-            entity.HasKey(e => e.Bonus).HasName("PK__BonusSal__7D9B95AE53720BF4");
-
-            entity.ToTable("BonusSalary");
-
-            entity.Property(e => e.Bonus).HasColumnType("decimal(18, 0)");
-        });
-
         modelBuilder.Entity<Class>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Class__3214EC274A7D78B6");
+            entity.HasKey(e => e.Id).HasName("PK__Class__3214EC27A08BC827");
 
             entity.ToTable("Class");
 
@@ -84,7 +75,7 @@ public partial class SchoolContext : DbContext
 
         modelBuilder.Entity<Course>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Course__3214EC0764881AF4");
+            entity.HasKey(e => e.Id).HasName("PK__Course__3214EC0793D5A654");
 
             entity.ToTable("Course");
 
@@ -101,7 +92,7 @@ public partial class SchoolContext : DbContext
 
         modelBuilder.Entity<FinalGrade>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__FinalGra__3214EC07EF5F44E8");
+            entity.HasKey(e => e.Id).HasName("PK__FinalGra__3214EC071850498B");
 
             entity.Property(e => e.GradeDate).HasDefaultValueSql("(getdate())");
 
@@ -128,7 +119,7 @@ public partial class SchoolContext : DbContext
 
         modelBuilder.Entity<Grade>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Grades__3214EC071D69C4D4");
+            entity.HasKey(e => e.Id).HasName("PK__Grades__3214EC0762277403");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Grade1)
@@ -140,7 +131,7 @@ public partial class SchoolContext : DbContext
 
         modelBuilder.Entity<HeadTeacher>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__HeadTeac__3214EC07EB30B12A");
+            entity.HasKey(e => e.Id).HasName("PK__HeadTeac__3214EC0761C92890");
 
             entity.ToTable("HeadTeacher");
 
@@ -151,7 +142,7 @@ public partial class SchoolContext : DbContext
 
         modelBuilder.Entity<Staff>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Staff__3214EC0779DE5BBA");
+            entity.HasKey(e => e.Id).HasName("PK__Staff__3214EC07C7FA00D0");
 
             entity.Property(e => e.Firstname)
                 .HasMaxLength(20)
@@ -173,9 +164,20 @@ public partial class SchoolContext : DbContext
                 .HasConstraintName("FK_Staff_Title");
         });
 
+        modelBuilder.Entity<StaffGroup>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__StaffGro__3214EC0711070523");
+
+            entity.ToTable("StaffGroup");
+
+            entity.Property(e => e.Groupname)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+        });
+
         modelBuilder.Entity<Student>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Student__3214EC071CF35C34");
+            entity.HasKey(e => e.Id).HasName("PK__Student__3214EC078BBC05C9");
 
             entity.ToTable("Student");
 
@@ -195,7 +197,7 @@ public partial class SchoolContext : DbContext
 
         modelBuilder.Entity<Title>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Title__3214EC0737C16731");
+            entity.HasKey(e => e.Id).HasName("PK__Title__3214EC076E03E1FE");
 
             entity.ToTable("Title");
 
@@ -203,6 +205,10 @@ public partial class SchoolContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("Title");
+
+            entity.HasOne(d => d.Group).WithMany(p => p.Titles)
+                .HasForeignKey(d => d.GroupId)
+                .HasConstraintName("FK_Title_StaffGroup");
         });
 
         OnModelCreatingPartial(modelBuilder);
