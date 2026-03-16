@@ -1,9 +1,5 @@
 ﻿using Labb4.Scaffold;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Labb4
 {

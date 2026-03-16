@@ -1,11 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Labb4.Scaffold;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-
-namespace Labb4
+﻿namespace Labb4
 {
     internal class Program
     {
