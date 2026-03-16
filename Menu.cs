@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO.Pipelines;
-using System.Text;
-using System.Xml;
-using Labb4.Scaffold;
-using Microsoft.EntityFrameworkCore;
-
-
-namespace Labb4
+﻿namespace Labb4
 {
     internal class Menu
     {
